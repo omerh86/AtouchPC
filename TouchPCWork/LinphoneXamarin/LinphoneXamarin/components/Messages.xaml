@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.Messages"
+             xmlns:control="clr-namespace:LinphoneXamarin.components.userControllers"
+             xmlns:ios="clr-namespace:Xamarin.Forms.PlatformConfiguration.iOSSpecific;assembly=Xamarin.Forms.Core" 
+             ios:Page.UseSafeArea="true"
+             FlowDirection="{StaticResource FlowDirection}"
+             NavigationPage.HasNavigationBar="false"
+              BackgroundImageSource="loginbg.png">
+
+    <ContentPage.Content>
+
+        <StackLayout x:Name="stack_layout" Orientation="Vertical" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand"  Spacing="15">
+            <StackLayout.GestureRecognizers>
+                <TapGestureRecognizer Tapped="onLayoutPressed"/>
+            </StackLayout.GestureRecognizers>
+            <control:CallListView x:Name="_CallListView"></control:CallListView>
+
+            <StackLayout Orientation="Horizontal" Padding="15">
+                <StackLayout.Background>
+                    <LinearGradientBrush  EndPoint="0,1">
+                        <GradientStop Color="#BAE9FF" Offset=".01" />
+                        <GradientStop Color="#0091D3" Offset="1.0" />
+                    </LinearGradientBrush>
+                </StackLayout.Background>
+                <Image x:Name="typeIcon" WidthRequest="20" HeightRequest="20" ></Image>
+                <Label x:Name="nameLbl" TextColor="White" HorizontalOptions="FillAndExpand" FontSize="Medium" ></Label>
+                <Label x:Name="searchLbl" ClassId="{StaticResource search}" VerticalOptions="Center" Text="&#xf002;"  TextColor="White" FontSize="Medium">
+                    <Label.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                    </Label.FontFamily>
+                </Label>
+                <Label x:Name="deleteLbl" Margin="5,0,5,0" ClassId="{StaticResource delete}" VerticalOptions="Center" Text="&#xf1f8;"  TextColor="White" FontSize="Medium">
+                    <Label.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                    </Label.FontFamily>
+                </Label>
+                <Label x:Name="copyLbl" VerticalOptions="Center" Text="&#xf0c5;" TextColor="White" FontSize="Medium">
+                    <Label.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                    </Label.FontFamily>
+                </Label>
+
+            </StackLayout>
+
+            <StackLayout BackgroundColor="White" IsVisible="false" x:Name="searchComponent"   Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+                <Entry   TextColor="Black" PlaceholderColor="DarkGray" TextChanged="onSearchedClicked" Margin="7,0,7,0" HorizontalOptions="FillAndExpand"  x:Name="searchInput" Placeholder="search" />
+                <Label x:Name="downLbl" VerticalOptions="Center" Text="&#xf107;"  TextColor="DimGray" FontSize="Medium">
+                    <Label.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                    </Label.FontFamily>
+                </Label>
+                <Label x:Name="upLbl"   Text="&#xf106;" VerticalOptions="Center"  Margin="4"  TextColor="DimGray" FontSize="Medium">
+                    <Label.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                    </Label.FontFamily>
+                </Label>
+                <Label x:Name="clearLbl" Text="&#xf00d;" VerticalOptions="Center"  Margin="8" TextColor="DimGray" FontSize="Medium">
+                    <Label.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                    </Label.FontFamily>
+                </Label>
+
+            </StackLayout>
+
+            <AbsoluteLayout Margin="0">
+                <CollectionView  
+                       x:Name="messageListView"
+                ItemSizingStrategy="MeasureAllItems"
+                     VerticalOptions="FillAndExpand"
+                HorizontalOptions="FillAndExpand"
+                       BackgroundColor="Transparent"
+                      Margin="7">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <control:MessageViewCell  longActionPressedCommand="{Binding Source={x:Reference messageListView} , Path=BindingContext}" 
+                            searchResultText="{Binding Source={x:Reference searchInput} , Path=BindingContext}" 
+                                                 messageId="{Binding messageId}"
+                                                 messageText="{Binding messageText}"
+                                                 messageMedia="{Binding messageMedia}"
+                                                 formattedTime="{Binding formattedTime}"
+                                                 formattedDate="{Binding formattedDate}"
+                                                 isTemp="{Binding isTemp}"
+                                                 isMine="{Binding isMine}" 
+                                                  isLocation="{Binding isLocationMessage}" 
+                                                 isRedMessage="{Binding isRedMessage}" 
+                                                 agentName="{Binding agentName}"/>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+                <StackLayout x:Name="attacmentContainer"  IsVisible="False"  AbsoluteLayout.LayoutBounds="0.98,1" AbsoluteLayout.LayoutFlags="PositionProportional">
+
+                    <Frame  CornerRadius="10"  BackgroundColor="#EFF4F9"  >
+                        <StackLayout Orientation="Horizontal">
+                            <Button Clicked="sendMediaMessage" Text="&#xf15b;" TextColor="White" FontSize="Small"  BackgroundColor="DimGray" WidthRequest="30" HeightRequest="30" CornerRadius="15" Margin="2">
+                                <Button.FontFamily>
+                                    <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                                </Button.FontFamily>
+                            </Button>
+                            <Button Clicked="sendLocationMessage"  Text="&#xf041;" TextColor="White" FontSize="Small" BackgroundColor="DimGray" WidthRequest="30" HeightRequest="30" CornerRadius="15" Margin="2">
+                                <Button.FontFamily>
+                                    <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                                </Button.FontFamily>
+                            </Button>
+                            <Label x:Name="emojyBtn" Margin="2"  FontSize="Large" ClassId="Emoji" TextColor="DimGray" Text="&#xf118;"  VerticalOptions="Center"  >
+                                <Label.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="openEmojyTrace"/>
+                                </Label.GestureRecognizers>
+                                <Label.FontFamily>
+                                    <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                                </Label.FontFamily>
+                            </Label>
+                        </StackLayout>
+                    </Frame>
+                    <BoxView BackgroundColor="#EFF4F9" HorizontalOptions="End" Rotation="135" Margin="0,-14,14,0" HeightRequest="12" WidthRequest="12" CornerRadius="2" />
+                </StackLayout>
+            </AbsoluteLayout>
+
+
+            <StackLayout  Orientation="Horizontal" Margin="6"  VerticalOptions="End" HorizontalOptions="FillAndExpand">
+                <Button x:Name="templateBtn" IsVisible="false" TextColor="White"  ClassId="{StaticResource add}" Clicked="OnPickerButtonClicked"    WidthRequest="30" HeightRequest="30"  CornerRadius="15"  VerticalOptions="End"  Margin="2" Text="&#xf067;">
+                    <Button.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                    </Button.FontFamily>
+                    <Button.Background>
+                        <LinearGradientBrush  EndPoint="0,1">
+                            <GradientStop Color="#0091D3" Offset="1.0" />
+                            <GradientStop Color="#307796" Offset="0.1" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+
+                <Frame BackgroundColor="#eee" Padding="0" HorizontalOptions="FillAndExpand" HasShadow="true">
+
+                    <AbsoluteLayout  Padding="0" Margin="0" HorizontalOptions="FillAndExpand">
+
+                        <Editor x:Name="messageEntry" TextColor="Black" PlaceholderColor="Black"  TextChanged="EditorTextChanged" MaxLength="249"  Placeholder="{StaticResource message}" FontSize="Small" Margin="0" WidthRequest="200" AbsoluteLayout.LayoutBounds=".0,1,1,1" AbsoluteLayout.LayoutFlags="All" />
+                        <Label x:Name="pending" IsVisible="false" FontSize="Medium" Text="&#xf017;" AbsoluteLayout.LayoutBounds=".95,.1" AbsoluteLayout.LayoutFlags="PositionProportional">
+                            <Label.FontFamily>
+                                <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-regular-400.ttf#Font Awesome 5 Free" Android="fa-regular-400.ttf#Font Awesome 5 Free Regular" iOS="Font Awesome 5 Free"  />
+                            </Label.FontFamily>
+                        </Label>
+                        <Label x:Name="errorLbl" IsVisible="False" FontSize="Micro" Text="Message could not be sent!" TextColor="Red"></Label>
+
+                    </AbsoluteLayout>
+
+                </Frame>
+                <ImageButton x:Name="sendBtn" Clicked="onSend" Source="backright.png" BackgroundColor="#0091D3" WidthRequest="30" HeightRequest="30" CornerRadius="15"  HorizontalOptions="End" VerticalOptions="End"  Margin="2">
+                    <ImageButton.Background>
+                        <LinearGradientBrush  EndPoint="0,1">
+                            <GradientStop Color="#0091D3" Offset="1.0" />
+                            <GradientStop Color="#307796" Offset="0.1" />
+                        </LinearGradientBrush>
+                    </ImageButton.Background>
+                </ImageButton>
+                <ImageButton x:Name="attachmentBtn"  Clicked="toggleAttacmentContainer" Source="attachment.png"  BackgroundColor="#0091D3" WidthRequest="30" HeightRequest="30"  CornerRadius="15"  VerticalOptions="End"  Margin="2">
+                    <ImageButton.Background>
+                        <LinearGradientBrush  EndPoint="0,1">
+                            <GradientStop Color="#0091D3" Offset="1.0" />
+                            <GradientStop Color="#307796" Offset="0.1" />
+                        </LinearGradientBrush>
+                    </ImageButton.Background>
+                </ImageButton>
+            </StackLayout>
+        </StackLayout>
+
+
+    </ContentPage.Content>
+</ContentPage>

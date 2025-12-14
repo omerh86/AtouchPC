@@ -1,0 +1,36 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:ImageCircle.Forms.Plugin.Abstractions;assembly=ImageCircle.Forms.Plugin"
+             x:Class="LinphoneXamarin.components.userControllers.TopBarComponent">
+    <ContentView.Content>
+        <StackLayout Orientation="Horizontal" Padding="8" HorizontalOptions="FillAndExpand">
+            <Image Source="logofortoolbar.png" HeightRequest="22" WidthRequest="23" VerticalOptions="Center"></Image>
+            <Frame x:Name="search" BackgroundColor="{AppThemeBinding Light=#eee, Dark=Wheat}"  HorizontalOptions="FillAndExpand" Padding="0" Margin="0" CornerRadius="18">
+                <StackLayout Orientation="Horizontal">
+                    <Image Source="search.png" Margin="4" HeightRequest="22" WidthRequest="22"/>
+                    <Label VerticalOptions="Center" HorizontalOptions="StartAndExpand" TextColor="DarkGray" ClassId="{StaticResource search}" Text="{StaticResource search}" FontSize="Small"></Label>
+                </StackLayout>
+            </Frame>
+            <StackLayout Margin="0" Padding="0" VerticalOptions="Center">
+                <StackLayout.GestureRecognizers>
+                    <TapGestureRecognizer
+      Tapped="OnImageTapped"
+      NumberOfTapsRequired="1"/>
+                </StackLayout.GestureRecognizers>
+                <controls:CircleImage Source="{Binding myImage}" BorderThickness="2" BorderColor="{Binding myStatuscolor}" Aspect="AspectFill" HorizontalOptions="End" VerticalOptions="Center" HeightRequest="40" WidthRequest="40">
+                </controls:CircleImage>
+                <BoxView WidthRequest="8" HeightRequest="8" BackgroundColor="{Binding myStatuscolor}" Margin="-11" CornerRadius="4"  VerticalOptions="Start" HorizontalOptions="Center"></BoxView>
+            </StackLayout>
+
+            <Label Text="{Binding myStatusText}" ClassId="Select Status" FontSize="Small" VerticalTextAlignment="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}">
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer
+      Tapped="OnImageTapped"
+      NumberOfTapsRequired="1"/>
+                </Label.GestureRecognizers>
+            </Label>
+
+        </StackLayout>
+    </ContentView.Content>
+</ContentView>

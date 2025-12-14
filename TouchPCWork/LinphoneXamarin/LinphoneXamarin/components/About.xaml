@@ -1,0 +1,18 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.About"
+              BackgroundColor="{AppThemeBinding Light=White, Dark=#27262c}"
+             NavigationPage.HasNavigationBar="false">
+    <ContentPage.Content>
+        <StackLayout x:Name="stack_layout" Margin="10">
+            <Image Source="logofortoolbar.png" HeightRequest="40" WidthRequest="40" VerticalOptions="Center"></Image>
+            <Image Source="label_logo.png" HorizontalOptions="Center" Margin="0,5,0,0" HeightRequest="40" WidthRequest="90"/>
+            <Label  FontSize="Medium" Text="© 2021 Tadiran Telecom" FontAttributes="Bold" TextColor="{AppThemeBinding Light=Black, Dark=White}" Margin="0,20,0,0"/>
+            <Label x:Name="versionlbl" FontSize="Small" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Italic"/>
+            <Label x:Name="AeonixVersionlbl" FontSize="Small" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontAttributes="Italic"/>
+            <Label FontSize="Small"  x:Name="aboutTxt"/>
+            <!--<WebView Source="https://172.28.11.141:8445/accAgent/start.html"  HeightRequest="1000" WidthRequest="1000" />-->
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

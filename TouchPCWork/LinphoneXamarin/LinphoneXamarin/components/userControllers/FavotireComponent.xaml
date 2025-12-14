@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.userControllers.FavotireComponent"
+             xmlns:control="clr-namespace:LinphoneXamarin.components.userControllers"
+             xmlns:xct="http://xamarin.com/schemas/2020/toolkit">
+    <ContentView.Content>
+        <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#27262c}" Padding="7" VerticalOptions="FillAndExpand" BorderColor="{AppThemeBinding Light=#eee, Dark=Transparent}"  CornerRadius="15"  >
+            <StackLayout  VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
+                <Label Text="{StaticResource favorites}" HorizontalOptions="FillAndExpand" FontSize="Title" TextColor="{AppThemeBinding Light=#102347, Dark=White}" Margin="5" FontAttributes="Bold"></Label>
+                <CollectionView 
+                        x:Name="favoritesList" 
+                        ItemSizingStrategy="MeasureFirstItem"
+                       VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" >
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate>
+                            <control:ContactCell  contactType="{x:Binding type}" 
+                                          SMSCommand="{x:Binding Source={x:Reference favoritesList} , Path=BindingContext.SMSCommand}" 
+                                          WhatsappCommand="{x:Binding Source={x:Reference favoritesList} , Path=BindingContext.WhatsappCommand}" 
+                                          MessageCommand="{x:Binding Source={x:Reference favoritesList} , Path=BindingContext.MessageCommand}" 
+                                          ContactInfoCommand="{x:Binding Source={x:Reference favoritesList} , Path=BindingContext.ContactinfoCommand}"
+                                          CallCommand="{x:Binding Source={x:Reference favoritesList} , Path=BindingContext.CallCommand}"
+                                          image="{x:Binding image}"  isFav="{x:Binding isFav}" userName="{x:Binding userName}"
+                                          displayName="{x:Binding displayName}" primaryAlias="{x:Binding primaryAlias}" 
+                                          presence="{x:Binding presenceStatus}" />
+
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+
+                </CollectionView>
+                
+                <StackLayout x:Name="AddfavoritContainer" IsVisible="False" Margin="10" VerticalOptions="FillAndExpand">
+                    <Image Source="addfav.png" HeightRequest="150" WidthRequest="150" Margin="10"/>
+                    <Label Text="Start Adding to Favorites" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" FontSize="Title" Margin="10"/>
+                    <Button Clicked="onAddFavClicked" Text="Add To Favorite" TextColor="White" FontSize="Medium" HorizontalOptions="Center" WidthRequest="150" Padding="7" CornerRadius="20" Margin="5" >
+                        <Button.Background>
+                            <LinearGradientBrush  EndPoint="0,1">
+                                <GradientStop Color="#BAE9FF" Offset="0.1" />
+                                <GradientStop Color="#0091D3" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+                </StackLayout>
+            </StackLayout>
+        </Frame>
+
+    </ContentView.Content>
+</ContentView>

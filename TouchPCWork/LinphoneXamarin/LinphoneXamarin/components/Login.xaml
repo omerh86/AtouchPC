@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ContentPage  xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            x:Class="LinphoneXamarin.components.Login"
+            FlowDirection="{StaticResource FlowDirection}" 
+              BackgroundImageSource="loginbg.png">
+
+
+    <StackLayout  x:Name="stack_layout" VerticalOptions="FillAndExpand"
+                 HorizontalOptions="FillAndExpand" >
+        <AbsoluteLayout HorizontalOptions="FillAndExpand">
+            <Image Source="logo_tadiran.png" WidthRequest="60" HeightRequest="60"></Image>
+            <Image Source="label_logo.png" AbsoluteLayout.LayoutFlags="PositionProportional" AbsoluteLayout.LayoutBounds=".5,.5"  HeightRequest="55" WidthRequest="110" Margin="0,15,0,0"/>
+        </AbsoluteLayout>
+
+        <StackLayout x:Name="load" IsVisible="False" Margin="10">
+            <Label Margin="10" Text="{StaticResource loading}" FontSize="Large" TextColor="Black" HorizontalOptions="Center" />
+            <Label x:Name="progressLabel" Margin="10"   FontSize="Large" TextColor="Black" HorizontalOptions="Center" />
+            <Label x:Name="progressStateLabel" Margin="10"   FontSize="Small" TextColor="DimGray" HorizontalOptions="Center" />
+            <Button BackgroundColor="Transparent" TextColor="Red" FontSize="Small" FontAttributes="Bold"  Text="{StaticResource cancel}" Clicked="onCancelLogin" HorizontalOptions="Center" />
+        </StackLayout>
+        <ScrollView  HorizontalOptions="FillAndExpand">
+
+            <StackLayout Margin="7" VerticalOptions="Center" x:Name="stack_registrar"  HorizontalOptions="FillAndExpand">
+                <StackLayout Margin="10" Orientation="Horizontal"  HorizontalOptions="FillAndExpand">
+                    <Label  TextColor="Black" Text="{StaticResource login}" HorizontalOptions="StartAndExpand" VerticalOptions="Center"  FontSize="Medium" FontAttributes="Bold"/>
+                    <Button Text="&#xf029;"  BackgroundColor="Transparent" TextColor="DimGray"  FontSize="30" VerticalOptions="Center" Clicked="onScanClicked">
+                        <Button.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                        </Button.FontFamily>
+                    </Button>
+                </StackLayout>
+
+                <StackLayout Orientation="Horizontal" BackgroundColor="White" Margin="5" Padding="2"  HorizontalOptions="FillAndExpand">
+                    <Label Text="&#xf007;" TextColor="#90949C" VerticalOptions="Center" Margin="5" FontSize="Medium">
+                        <Label.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                        </Label.FontFamily>
+                    </Label>
+                    <StackLayout  HorizontalOptions="FillAndExpand">
+                        <Label x:Name="usernameLbl" TextColor="#0090D5" Text="{StaticResource userName}" FontSize="Micro"   />
+                        <Entry  x:Name="username" TextColor="Black" PlaceholderColor="Black" VerticalOptions="Center"  HorizontalOptions="FillAndExpand"  BackgroundColor="Transparent" Margin="0,-7,0,0" Placeholder="{StaticResource userName}" TextChanged="Handle_TextChanged"/>
+                    </StackLayout>
+                </StackLayout>
+                <StackLayout Orientation="Horizontal" BackgroundColor="White" Margin="5" Padding="2"  HorizontalOptions="FillAndExpand">
+                    <Label   Text="&#xf023;" TextColor="#90949C" VerticalOptions="Center" Margin="7" FontSize="Medium">
+                        <Label.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                        </Label.FontFamily>
+                    </Label>
+                    <StackLayout  HorizontalOptions="FillAndExpand">
+                        <Label x:Name="passwordLbl" TextColor="#0090D5" Text="{StaticResource password}" FontSize="Micro" />
+                        <Entry x:Name="password" TextColor="Black" PlaceholderColor="Black" VerticalOptions="Center" HorizontalOptions="FillAndExpand" BackgroundColor="Transparent" Margin="0,-7,0,0" Placeholder="{StaticResource password}" IsPassword="true" TextChanged="Handle_TextChanged"/>
+                    </StackLayout>
+                    <Label x:Name="eye_icon" Text="&#xf070;" TextColor="#90949C" VerticalOptions="Center" Margin="7" FontSize="Medium" HorizontalOptions="End">
+                        <Label.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                        </Label.FontFamily>
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="Handle_TappedViewPassword"/>
+                        </Label.GestureRecognizers>
+                    </Label>
+                </StackLayout>
+
+                <Grid HorizontalOptions="FillAndExpand" Margin="5" RowSpacing="20" ColumnSpacing="20">
+                    <StackLayout BackgroundColor="White" Grid.Row="0" Grid.Column="0" Padding="2">
+                        <Label x:Name="domainLbl" TextColor="#0090D5" Text="{StaticResource domain}" FontSize="Micro" />
+                        <Entry  x:Name="domain" TextColor="Black" BackgroundColor="Transparent" Margin="0,-7,0,0" Placeholder="{StaticResource domain}" PlaceholderColor="Black" TextChanged="Handle_TextChanged"/>
+                    </StackLayout>
+                    <StackLayout BackgroundColor="White" Grid.Row="0" Grid.Column="1" Padding="2">
+                        <Label x:Name="portLbl" TextColor="#0090D5"  VerticalOptions="Start" Text="{StaticResource port}" FontSize="Micro"   />
+                        <Entry  BackgroundColor="Transparent" TextColor="Black"  x:Name="port" Margin="0,-7,0,0" Placeholder="{StaticResource port}" PlaceholderColor="Black" Keyboard="Numeric" TextChanged="Handle_TextChanged" />
+                    </StackLayout>
+                    <StackLayout BackgroundColor="White" Grid.Row="1" Grid.Column="0" Padding="2">
+                        <Label x:Name="proxyLbl" TextColor="#0090D5" Text="{StaticResource proxy}" FontSize="Micro"  />
+                        <Entry  BackgroundColor="Transparent" TextColor="Black" Margin="0,-7,0,0"  Placeholder="{StaticResource proxy}" x:Name="proxy" PlaceholderColor="Black" TextChanged="Handle_TextChanged"/>
+                    </StackLayout>
+                    <StackLayout BackgroundColor="White" Grid.Row="1" Grid.Column="1" Padding="2">
+                        <Label x:Name="proxyPortLbl" TextColor="#0090D5" Text="{StaticResource proxyPort}"  FontSize="Micro"/>
+                        <Entry  BackgroundColor="Transparent" TextColor="Black" Margin="0,-7,0,0" x:Name="proxyPort" Placeholder="{StaticResource proxyPort}" PlaceholderColor="Black" Keyboard="Numeric" TextChanged="Handle_TextChanged" />
+                    </StackLayout>
+                </Grid>
+
+                <StackLayout  BackgroundColor="White" Margin="5" Padding="2"  HorizontalOptions="FillAndExpand">
+                    <Label Text="{StaticResource modeOfOperation}"  FontSize="Micro" TextColor="#0090D5" ></Label>
+                    <Picker x:Name="ModeOfOperation" TitleColor="White" Margin="0,-7,0,0" FontSize="Micro" BackgroundColor="Transparent" TextColor="Black" HorizontalOptions="FillAndExpand" SelectedIndexChanged="onModeOfOperationSelected" />
+                </StackLayout>
+
+
+                <!--<Button x:Name="register" Text="Register" Clicked="OnRegisterClicked" HorizontalOptions="Center" />-->
+                <Button Margin="10" BackgroundColor="#00688f" WidthRequest="200" TextColor="White" BorderRadius="20" Padding="7" FontSize="Medium"  x:Name="register" Text="{StaticResource login}" Clicked="OnRegisterClicked" HorizontalOptions="Center">
+                    <Button.Background>
+                        <LinearGradientBrush  EndPoint="0,1">
+                            <GradientStop Color="#BAE9FF" Offset="0.1" />
+                            <GradientStop Color="#0091D3" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </Button.Background>
+                </Button>
+                <Label x:Name="registration_status" FontSize="Medium" FontAttributes="Bold" TextColor="Red" HorizontalOptions="Center" />
+            </StackLayout>
+        </ScrollView>
+        <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand" VerticalOptions="EndAndExpand" Margin="15">
+            <Label VerticalOptions="Center" x:Name="versionLbl"  TextColor="DimGray" FontAttributes="Italic" FontSize="Micro" />
+            <Label VerticalOptions="Center" HorizontalOptions="CenterAndExpand" BackgroundColor="Transparent" TextColor="DimGray" FontSize="Micro" Text="{StaticResource bugReport}" >
+                <Label.GestureRecognizers>
+                    <TapGestureRecognizer
+      Tapped="bugReport_Clicked"
+      NumberOfTapsRequired="1"/>
+                </Label.GestureRecognizers>
+            </Label>
+            <Picker x:Name="langPicker" TextColor="DimGray" VerticalOptions="Center" BackgroundColor="Transparent" WidthRequest="90" FontSize="10"/>
+        </StackLayout>
+    </StackLayout>
+</ContentPage>

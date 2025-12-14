@@ -1,0 +1,110 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.userControllers.ChatComponent"
+               xmlns:controls="clr-namespace:ImageCircle.Forms.Plugin.Abstractions;assembly=ImageCircle.Forms.Plugin"
+              xmlns:Helpers="clr-namespace:LinphoneXamarin.Util"
+             x:Name="chat_Component"
+             FlowDirection="{StaticResource FlowDirection}">
+
+    <ContentView.Content>
+
+        <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#27262c}" Padding="7" BorderColor="{AppThemeBinding Light=#eee, Dark=Transparent}" CornerRadius="15" VerticalOptions="FillAndExpand">
+            <StackLayout VerticalOptions="FillAndExpand">
+                <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="7">
+                    <Label Text="{StaticResource messages}" HorizontalOptions="StartAndExpand" FontSize="Title" Margin="5" TextColor="{AppThemeBinding Light=#102347, Dark=White}" FontAttributes="Bold"></Label>
+                    <Image x:Name="selectedChatTypeIcon" WidthRequest="15" HeightRequest="15"   Source="{x:Binding Source={x:Reference chat_Component},Path=BindingContext.chatType,Converter={Helpers:ChatTypeIconConverter}}" />
+                    <Label x:Name="selectedChatTypeLbl" ClassId="Change Type" Text="all" VerticalOptions="Center"  FontSize="Medium" TextColor="#3F90CE" ></Label>
+                    <Image  HeightRequest="7" WidthRequest="7" VerticalOptions="Center" Source="down_arrow.png" />
+                </StackLayout>
+                <AbsoluteLayout HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+
+                    <CollectionView  
+                        x:Name="chatListView"
+                        BackgroundColor="Transparent"
+                        HorizontalOptions="FillAndExpand"
+                        VerticalOptions="FillAndExpand"
+                        ItemSizingStrategy="MeasureFirstItem">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+
+                                <StackLayout  Padding="5" HorizontalOptions="FillAndExpand" Orientation="Vertical">
+                                    <StackLayout.GestureRecognizers>
+                                        <TapGestureRecognizer
+                                            Tapped="OnCollectionItemClicked"
+                                            CommandParameter="{x:Binding chatId}"
+                                            NumberOfTapsRequired="1"/>
+                                    </StackLayout.GestureRecognizers>
+                                    <StackLayout   HorizontalOptions="FillAndExpand" Orientation="Horizontal">
+
+                                        <controls:CircleImage Source="{x:Binding image}" Aspect="AspectFill" HeightRequest="60" WidthRequest="60"  HorizontalOptions="Center"  >
+                                        </controls:CircleImage>
+                                        <StackLayout Margin="4" HorizontalOptions="FillAndExpand" VerticalOptions="Center" Orientation="Vertical">
+                                            <StackLayout HorizontalOptions="FillAndExpand" VerticalOptions="Center" Orientation="Horizontal">
+                                                <Label FontSize="Medium" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#102347, Dark=White}" HorizontalOptions="StartAndExpand"  Text="{x:Binding chatName}"/>
+                                                <Button FontAttributes="Bold" Margin="2,0,2,0" Padding="10,0,10,0" CornerRadius="15"  BackgroundColor="#0091D3"  FontSize="Small" TextColor="AliceBlue" IsVisible="{x:Binding isUnRedMessagesVisible}" Text="{x:Binding unRedMessages}"/>
+                                                <Button  Margin="0"  FontSize="Small" TextColor="{AppThemeBinding Light=#102347, Dark=White}"  Text="&#xf1f8;">
+                                                    <Button.FontFamily>
+                                                        <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                                                    </Button.FontFamily>
+                                                    <Button.GestureRecognizers>
+                                                        <TapGestureRecognizer
+                                                            Tapped="OnDeleteClicked"
+                                                            CommandParameter="{x:Binding chatId}"
+                                                            NumberOfTapsRequired="1"/>
+                                                    </Button.GestureRecognizers>
+                                                </Button>
+                                            </StackLayout>
+
+                                            <StackLayout HorizontalOptions="FillAndExpand"  VerticalOptions="Center" Orientation="Horizontal">
+                                                <Image WidthRequest="15" HeightRequest="15" Source="{x:Binding chatType,Converter={Helpers:ChatTypeIconConverter}}" />
+                                                <Label HorizontalOptions="Fill" MaxLines="1" TextColor="{AppThemeBinding Light=#102347, Dark=#eee}" FontSize="Small" Text="{x:Binding lastMessageText}"/>
+                                                <Label HorizontalOptions="EndAndExpand" Margin="5,0,5,0" TextColor="{AppThemeBinding Light=DimGray, Dark=#eee}" FontSize="Small" Text="{x:Binding formattedTime}"/>
+                                            </StackLayout>
+
+                                        </StackLayout>
+                                    </StackLayout>
+                                    <BoxView BackgroundColor="#B4D0DE" Opacity=".2" Margin="5,0,5,0" HeightRequest="1" ></BoxView>
+                                </StackLayout>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+
+                    </CollectionView>
+                    <StackLayout x:Name="AddChatContainer" IsVisible="False" Margin="10" AbsoluteLayout.LayoutBounds=".5,0" AbsoluteLayout.LayoutFlags="PositionProportional" >
+                        <Image Source="addchat.png" HeightRequest="150" WidthRequest="150" Margin="10"/>
+                        <Label Text="Start Chatting" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" FontSize="Title" Margin="10"/>
+                        <Label Text="use Search to find your team work" TextColor="{AppThemeBinding Light=Black, Dark=White}"  HorizontalOptions="Center" FontSize="Small" Margin="10"/>
+                    </StackLayout>
+                    <StackLayout x:Name="chatTypeList"  IsVisible="False"  AbsoluteLayout.LayoutBounds="1,0" AbsoluteLayout.LayoutFlags="PositionProportional">
+                        <BoxView BackgroundColor="{AppThemeBinding Light=#EFF4F9, Dark=#102347}" HorizontalOptions="Center" Rotation="135" Margin="-14" HeightRequest="12" WidthRequest="12" CornerRadius="2" />
+                        <Frame  BackgroundColor="{AppThemeBinding Light=#EFF4F9, Dark=#102347}"  Margin="0"  CornerRadius="10">
+                            <StackLayout Orientation="Vertical">
+                                <StackLayout Orientation="Horizontal">
+                                    <Image  HeightRequest="14" WidthRequest="14" VerticalOptions="Center"  Source="messages_icon.png" />
+                                    <Label x:Name="all" Text="{StaticResource all_messages}" VerticalOptions="Center"  FontSize="Medium"  TextColor="#3F90CE"></Label>
+                                </StackLayout>
+                                <StackLayout Orientation="Horizontal">
+                                    <Image  HeightRequest="14" WidthRequest="14" VerticalOptions="Center" Source="sms_icon.png" />
+                                    <Label x:Name="sms" Text="{StaticResource sms}" VerticalOptions="Center" FontSize="Medium" TextColor="#3F90CE"></Label>
+                                </StackLayout>
+                                <StackLayout Orientation="Horizontal">
+                                    <Image  HeightRequest="12" WidthRequest="12" VerticalOptions="Center"  Source="webchat_icon.png" />
+                                    <Label x:Name="web" Text="{StaticResource webchat}" VerticalOptions="Center" VerticalTextAlignment="Center" FontSize="Medium" TextColor="#3F90CE"></Label>
+                                </StackLayout>
+                                <StackLayout Orientation="Horizontal">
+                                    <Image  HeightRequest="12" WidthRequest="12" VerticalOptions="Center"  Source="whatsapp_icon.png" />
+                                    <Label x:Name="whatsapp" Text="{StaticResource whatsapp}" VerticalOptions="Center" VerticalTextAlignment="Center" FontSize="Medium" TextColor="#3F90CE"></Label>
+                                </StackLayout>
+                                <StackLayout Orientation="Horizontal">
+                                    <Image HeightRequest="14" WidthRequest="14" VerticalOptions="Center"  Source="chat_icon.png" />
+                                    <Label x:Name="im" Text="{StaticResource chat}"  FontSize="Medium" VerticalOptions="Center" TextColor="#3F90CE"></Label>
+                                </StackLayout>
+                            </StackLayout>
+                        </Frame>
+                    </StackLayout>
+                </AbsoluteLayout>
+            </StackLayout>
+        </Frame>
+    </ContentView.Content>
+</ContentView>

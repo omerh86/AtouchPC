@@ -1,0 +1,30 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.scannerPage"
+             BackgroundImageSource="loginbg.png"
+             xmlns:zxing="clr-namespace:ZXing.Net.Mobile.Forms;assembly=ZXing.Net.Mobile.Forms"
+             NavigationPage.HasNavigationBar="false">
+    <ContentPage.Content>
+        <StackLayout Margin="10">
+
+            <zxing:ZXingScannerView x:Name="scanView"
+                                        OnScanResult="scanView_OnScanResult"
+                                        IsScanning="True"
+                                        WidthRequest="250"
+                                        HeightRequest="250"
+                                        VerticalOptions="CenterAndExpand"
+                                        HorizontalOptions="CenterAndExpand"/>
+            <Label Margin="5,0,5,0"  TextColor="DimGray" FontAttributes="Italic" Text="Scan the QR code or paste below the activation link " HorizontalOptions="CenterAndExpand" VerticalOptions="Center"  FontSize="Medium" />
+            <StackLayout BackgroundColor="#eee">
+                <Editor x:Name="linkEntry"  Placeholder="Paste the link here"   HeightRequest="80" Margin="10" FontSize="Micro" />
+            </StackLayout>
+            <Button Margin="5"  Text="OK" BackgroundColor="#eee" TextColor="#00688f" Clicked="OnManualLink" HorizontalOptions="Center">
+                <Button.IsVisible>
+                    <OnPlatform x:TypeArguments="x:Boolean" WinPhone="True" Android="False" iOS="False"  />
+                </Button.IsVisible>
+            </Button>
+
+        </StackLayout>
+    </ContentPage.Content>
+</ContentPage>

@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage  xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.BugReport"
+             FlowDirection="{StaticResource FlowDirection}"
+             NavigationPage.HasNavigationBar="false">
+    <ContentPage.Content>
+        <ScrollView>
+            <StackLayout Spacing="15" Margin="15">
+
+                <StackLayout Margin="5">
+                    <StackLayout BackgroundColor="{AppThemeBinding Light=#eee, Dark=DarkGray}" Padding="5" Margin="10">
+                        <Label TextColor="#0091D3" FontSize="Small" Text="{StaticResource title}"/>
+                        <Entry x:Name="titleEnrty" BackgroundColor="Transparent" />
+                    </StackLayout>
+
+                    <StackLayout BackgroundColor="{AppThemeBinding Light=#eee, Dark=DarkGray}" Padding="5" Margin="10">
+                        <Label TextColor="#0091D3" FontSize="Small" Text="{StaticResource description}"/>
+                        <Editor x:Name="descriptionEntry" BackgroundColor="Transparent" HeightRequest="200" FontSize="Small" />
+                    </StackLayout>
+
+                    <Button Margin="20" Text="{StaticResource send}" CornerRadius="20" TextColor="White" FontSize="Medium" WidthRequest="120" Clicked="sendReport" HorizontalOptions="End">
+                        <Button.Background>
+                            <LinearGradientBrush  EndPoint="0,1">
+                                <GradientStop Color="#BAE9FF" Offset="0.1" />
+                                <GradientStop Color="#0091D3" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+                    <Label x:Name="errLbl" HorizontalOptions="Center" Text="" Margin="10" FontSize="Small"/>
+                    <Button Margin="20" Text="{StaticResource openLogDirectory}" BackgroundColor="#eee" TextColor="#00688f" Clicked="openLogFolder" HorizontalOptions="Center">
+                        <Button.IsVisible>
+                            <OnPlatform x:TypeArguments="x:Boolean" WinPhone="True" Android="False" iOS="False"  />
+                        </Button.IsVisible>
+                    </Button>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

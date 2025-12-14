@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.userControllers.MessageViewCell"
+           xmlns:Helpers="clr-namespace:LinphoneXamarin.Util"
+          xmlns:control="clr-namespace:LinphoneXamarin.components.userControllers"
+            Margin="5,2,5,2" 
+             HorizontalOptions="FillAndExpand" 
+             VerticalOptions="FillAndExpand"  
+             Orientation="Vertical">
+
+    <Label x:Name="dateTitle" TextColor="#00688f" FontAttributes="Bold" FontSize="Small" Padding="0" Margin="0" HorizontalOptions="Center"></Label>
+
+    <ActivityIndicator IsVisible="{x:Binding messageMedia, Converter={Helpers:FieldVisibility}}"  x:Name="activityIndicator" />
+    <Frame x:Name="message_layout" IsVisible="false" Margin="0" Padding="0"  CornerRadius="10" HasShadow="True"  control:LongPressedEffect.Command="{x:Binding}">
+        <Frame.Effects>
+            <control:LongPressedEffect />
+        </Frame.Effects>
+        <StackLayout x:Name="stack" Orientation="Vertical" HorizontalOptions="Fill" Padding="1" Margin="2" >
+            <Label x:Name="agentNameLbl" Margin="1" IsVisible="false" TextColor="Blue" LineBreakMode="WordWrap" FontAttributes="Italic" FontSize="Micro" Text="{x:Binding agentName}" />
+
+            <control:SelectableLabel  x:Name="textLbl" IsVisible="{x:Binding messageText, Converter={Helpers:FieldVisibility}}" Margin="1" TextColor="Black"  LineBreakMode="WordWrap" FontSize="Medium" Text="{x:Binding messageText}"/>
+            <StackLayout Orientation="Horizontal" Margin="0" Padding="0" IsVisible="{x:Binding messageMedia, Converter={Helpers:FieldVisibility}}" >
+                <StackLayout.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="onShortPressed"/>
+                </StackLayout.GestureRecognizers>
+                <Button Clicked="onShortPressed" ClassId="Download" FontSize="Medium" Margin="0" Padding="0" TextColor="DimGray" Text="&#xf0ab;">
+                    <Button.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="Font Awesome 5 Free"  />
+                    </Button.FontFamily>
+                </Button>
+                <Label  x:Name="lbl2" Margin="1" ClassId="Download" TextColor="#00688f" VerticalOptions="Start" LineBreakMode="WordWrap" FontSize="Small" Text="{x:Binding messageMedia, Converter={Helpers:TrimmedMessageMediaNameConverter}}"/>
+
+            </StackLayout>
+            <StackLayout Orientation="Horizontal" HorizontalOptions="EndAndExpand">
+                <Button IsVisible="{x:Binding isLocation}" Clicked="onShortPressed" ClassId="Show on map" FontSize="Medium" Margin="0" Padding="0" TextColor="#00688f"  Text="&#xf59f;">
+                    <Button.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="Font Awesome 5 Free"  />
+                    </Button.FontFamily>
+                </Button>
+                <Label  TextColor="DimGray" FontSize="Micro" VerticalOptions="Center"  Text="{x:Binding formattedTime}"/>
+                <Label x:Name="checker" IsVisible="{x:Binding isMine}" Margin="1" TextColor="{x:Binding isRedMessage, Converter={Helpers:MessageCheckConverter}}"  FontSize="12" Text="&#xf560;" VerticalOptions="End">
+                    <Label.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="Font Awesome 5 Free"  />
+                    </Label.FontFamily>
+                </Label>
+            </StackLayout>
+
+        </StackLayout>
+    </Frame>
+
+</StackLayout>

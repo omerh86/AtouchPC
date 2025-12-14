@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.userControllers.CallListView"
+              FlowDirection="{StaticResource FlowDirection}">
+    <ContentView.Content>
+        <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand">
+            <Frame x:Name="baseFrame" Margin="4" HorizontalOptions="FillAndExpand"  IsVisible="false" CornerRadius="2"  Padding="7" BackgroundColor="Transparent">
+                <Frame.GestureRecognizers>
+                    <TapGestureRecognizer
+      Tapped="onCallListTapped"
+      NumberOfTapsRequired="1"/>
+                </Frame.GestureRecognizers>
+                <Label x:Name="infoLabel"  TextColor="White"  FontSize="Medium" Margin="3,0,3,0"/>
+            </Frame>
+            <Frame x:Name="tempFrame" HorizontalOptions="End" IsVisible="false" Margin="4" CornerRadius="2"  Padding="7" BackgroundColor="Transparent">
+                <Label x:Name="tempLabel"   TextColor="White"  FontSize="Medium" Margin="3,0,3,0"/>
+            </Frame>
+
+        </StackLayout>
+
+    </ContentView.Content>
+</ContentView>

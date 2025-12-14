@@ -1,0 +1,187 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.userControllers.DialComponent"
+               xmlns:control="clr-namespace:LinphoneXamarin.components.userControllers">
+    <ContentView.Resources>
+        <ResourceDictionary>
+            <Style x:Key="DialButton"  TargetType="Button">
+                <Setter Property="BackgroundColor" Value="Transparent" />
+                <Setter Property="FontSize" Value="Default" />
+                <Setter Property="BorderRadius" Value="5" />
+                <Setter Property="FontSize" Value="Medium" />
+                <Setter Property="Padding" Value="5" />
+            </Style>
+
+            <Style x:Key="DarkModeButton" BasedOn="{StaticResource DialButton}"  TargetType="Button">
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+
+            <Style x:Key="LightModeButton" BasedOn="{StaticResource DialButton}" TargetType="Button">
+                <Setter Property="TextColor" Value="Black" />
+            </Style>
+
+            <Style x:Key="AeonixButton" TargetType="Button">
+                <Setter Property="TextColor" Value="White" />
+                <Setter Property="BorderRadius" Value="20" />
+                <Setter Property="FontSize" Value="Medium" />
+                <Setter Property="Padding" Value="7" />
+            </Style>
+        </ResourceDictionary>
+    </ContentView.Resources>
+    <ContentView.Content>
+        <AbsoluteLayout  VerticalOptions="FillAndExpand"  BackgroundColor="{AppThemeBinding Light=White, Dark=#27262c}" >
+            <AbsoluteLayout.GestureRecognizers>
+                <TapGestureRecognizer Tapped="closeMore"/>
+            </AbsoluteLayout.GestureRecognizers>
+            <StackLayout Orientation="Vertical"   AbsoluteLayout.LayoutBounds="0,1,1,1" AbsoluteLayout.LayoutFlags="All" >
+
+                <AbsoluteLayout  HeightRequest="100" MinimumHeightRequest="100" >
+                    <AbsoluteLayout.Background>
+                        <LinearGradientBrush  EndPoint="0,1">
+                            <GradientStop Color="#BAE9FF" Offset="0.1" />
+                            <GradientStop Color="#0091D3" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </AbsoluteLayout.Background>
+                    <Entry x:Name="inumber" Placeholder="{StaticResource search}" PlaceholderColor="White" TextChanged="onDialEntryClicked" VerticalOptions="End"   Completed="OnEnterPressed"  HorizontalOptions="FillAndExpand" BackgroundColor="Transparent" FontAttributes="Bold" FontSize="Large" TextColor="White" AbsoluteLayout.LayoutBounds="0,1,1,1" AbsoluteLayout.LayoutFlags="All"/>
+                    <Button x:Name="clearBtn" VerticalOptions="End"  Clicked="clear" Text="&#xf55a;" BorderColor="Transparent" BackgroundColor="Transparent" TextColor="White" FontAttributes="Bold" FontSize="Large" AbsoluteLayout.LayoutBounds="1,1" AbsoluteLayout.LayoutFlags="PositionProportional" control:LongPressedEffect.Command="{x:Binding}" control:LongPressedEffect.CommandParameter="{x:Binding .}">
+                        <Button.Effects>
+                            <control:LongPressedEffect />
+                        </Button.Effects>
+                        <Button.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                        </Button.FontFamily>
+                    </Button>
+
+
+                </AbsoluteLayout>
+                <control:MySearch x:Name="search" actionType="Call" VerticalOptions="FillAndExpand"/>
+                <StackLayout Orientation="Vertical" VerticalOptions="End" >
+                    <Grid  FlowDirection="LeftToRight"  x:Name="controlGrid" RowSpacing="1" ColumnSpacing="2" >
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="55" />
+                            <RowDefinition Height="55" />
+                            <RowDefinition Height="55" />
+                            <RowDefinition Height="55" />
+                        </Grid.RowDefinitions>
+
+                        <Button  Clicked="onDialPadClicked" FontAttributes="Bold" Text="1" Grid.Row="0" Grid.Column="0"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+                        <Button Clicked="onDialPadClicked" FontAttributes="Bold" Text="2" Grid.Row="0" Grid.Column="1"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+                        <Button Clicked="onDialPadClicked" FontAttributes="Bold" Text="3" Grid.Row="0" Grid.Column="2"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+                        <Button Clicked="onDialPadClicked" FontAttributes="Bold" Text="4" Grid.Row="1" Grid.Column="0"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+                        <Button Clicked="onDialPadClicked" FontAttributes="Bold" Text="5" Grid.Row="1" Grid.Column="1"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+                        <Button Clicked="onDialPadClicked" FontAttributes="Bold" Text="6" Grid.Row="1" Grid.Column="2"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+                        <Button Clicked="onDialPadClicked" FontAttributes="Bold" Text="7" Grid.Row="2" Grid.Column="0"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+                        <Button Clicked="onDialPadClicked" FontAttributes="Bold" Text="8" Grid.Row="2" Grid.Column="1"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+                        <Button Clicked="onDialPadClicked" FontAttributes="Bold" Text="9" Grid.Row="2" Grid.Column="2"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+                        <Button Clicked="onDialPadClicked" FontAttributes="Bold" Text="*" Grid.Row="3" Grid.Column="0"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+                        <Button x:Name="zeroBtn" control:LongPressedEffect.Command="{x:Binding}" control:LongPressedEffect.CommandParameter="{x:Binding .}"  Clicked="onDialPadClicked" FontAttributes="Bold" Text="0" Grid.Row="3" Grid.Column="1" Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}">
+                            <Button.Effects>
+                                <control:LongPressedEffect />
+                            </Button.Effects>
+                        </Button>
+                        <Button Clicked="onDialPadClicked"  FontAttributes="Bold" Text="#" Grid.Row="3" Grid.Column="2"  Style="{AppThemeBinding Light={StaticResource LightModeButton}, Dark={StaticResource DarkModeButton}}" />
+
+                        <Label  VerticalOptions="End" HorizontalOptions="Center" FontSize="Micro" TabIndex="2" TextColor="{AppThemeBinding Light=DarkGray, Dark=White}" Text="ABC" Grid.Row="0" Grid.Column="1"  >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="onLabelClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label  VerticalOptions="End" HorizontalOptions="Center" FontSize="Micro" TabIndex="3" TextColor="{AppThemeBinding Light=DarkGray, Dark=White}" Text="DEF" Grid.Row="0" Grid.Column="2"  >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="onLabelClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label  VerticalOptions="End" HorizontalOptions="Center" FontSize="Micro" TabIndex="4" TextColor="{AppThemeBinding Light=DarkGray, Dark=White}" Text="GHI" Grid.Row="1" Grid.Column="0"  >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="onLabelClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label  VerticalOptions="End" HorizontalOptions="Center" FontSize="Micro" TabIndex="5"  TextColor="{AppThemeBinding Light=DarkGray, Dark=White}" Text="JKL" Grid.Row="1" Grid.Column="1"  >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="onLabelClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label  VerticalOptions="End" HorizontalOptions="Center" FontSize="Micro" TabIndex="6" TextColor="{AppThemeBinding Light=DarkGray, Dark=White}" Text="MNO" Grid.Row="1" Grid.Column="2"  >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="onLabelClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label  VerticalOptions="End" HorizontalOptions="Center" FontSize="Micro" TabIndex="7" TextColor="{AppThemeBinding Light=DarkGray, Dark=White}" Text="PQRS" Grid.Row="2" Grid.Column="0"  >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="onLabelClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label  VerticalOptions="End" HorizontalOptions="Center" FontSize="Micro" TabIndex="8" TextColor="{AppThemeBinding Light=DarkGray, Dark=White}" Text="TUV" Grid.Row="2" Grid.Column="1"  >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="onLabelClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label  VerticalOptions="End" HorizontalOptions="Center" FontSize="Micro" TabIndex="9" TextColor="{AppThemeBinding Light=DarkGray, Dark=White}" Text="WXYZ" Grid.Row="2" Grid.Column="2"  >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="onLabelClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                        <Label  VerticalOptions="End" HorizontalOptions="Center" FontSize="Micro" TabIndex="0" TextColor="{AppThemeBinding Light=DarkGray, Dark=White}" Text="+" Grid.Row="3" Grid.Column="1"  >
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="onLabelClicked"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </Grid>
+
+                    <AbsoluteLayout  HorizontalOptions="FillAndExpand" VerticalOptions="Fill" Margin="15,5,15,5" >
+                        <ImageButton x:Name="dialPadBtn"  CornerRadius="20" Source="dialpadtab.png" IsVisible="False" Clicked="onDialPadBtn"  WidthRequest="40" HeightRequest="40" AbsoluteLayout.LayoutBounds="0,.5"  AbsoluteLayout.LayoutFlags="PositionProportional">
+                            <ImageButton.Background>
+                                <LinearGradientBrush  EndPoint="0,1">
+                                    <GradientStop Color="#BAE9FF" Offset="0.1" />
+                                    <GradientStop Color="#0091D3" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </ImageButton.Background>
+                        </ImageButton>
+                        <Button Clicked="OnCallClicked" Text="&#xf095;" HorizontalOptions="CenterAndExpand" WidthRequest="130"   Style="{StaticResource AeonixButton}"  AbsoluteLayout.LayoutBounds=".5,.5" AbsoluteLayout.LayoutFlags="PositionProportional"  >
+                            <Button.FontFamily>
+                                <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid" />
+                            </Button.FontFamily>
+                            <Button.Background>
+                                <LinearGradientBrush  EndPoint="0,1">
+                                    <GradientStop Color="#BAE9FF" Offset="0.1" />
+                                    <GradientStop Color="#0091D3" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </Button.Background>
+                        </Button>
+
+
+                        <ImageButton Clicked="OnMoreClicked" Source="more.png" WidthRequest="40" HeightRequest="40" CornerRadius="20" AbsoluteLayout.LayoutBounds="1,.5" AbsoluteLayout.LayoutFlags="PositionProportional">
+                            <ImageButton.Background>
+                                <LinearGradientBrush  EndPoint="0,1">
+                                    <GradientStop Color="#BAE9FF" Offset="0.1" />
+                                    <GradientStop Color="#0091D3" Offset="1.0" />
+                                </LinearGradientBrush>
+                            </ImageButton.Background>
+                        </ImageButton>
+
+                    </AbsoluteLayout>
+
+                </StackLayout>
+            </StackLayout>
+            <Frame x:Name="moreContainer" IsVisible="False" AbsoluteLayout.LayoutBounds="1,1" Margin="2,0,2,50" AbsoluteLayout.LayoutFlags="PositionProportional"  BackgroundColor="#eee" CornerRadius="10">
+                <StackLayout>
+                    <ImageButton x:Name="smsBtn" ClassId="{StaticResource sms}" Clicked="OnSMSClicked" Source="sms_dialpad.png" WidthRequest="30" HeightRequest="30" CornerRadius="15" />
+                    <ImageButton x:Name="whatsappBtn" ClassId="{StaticResource whatsapp}" Clicked="OnWhatsappClicked" Source="whatsapp_dialpad.png" WidthRequest="30" HeightRequest="30" CornerRadius="15" />
+                    <Button x:Name="videoBtn" ClassId="{StaticResource video}"  Clicked="OnVideoCallClicked"  WidthRequest="30" HeightRequest="30" CornerRadius="15"   Text="&#xf03d;" Style="{StaticResource AeonixButton}" >
+                        <Button.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                        </Button.FontFamily>
+                        <Button.Background>
+                            <LinearGradientBrush  EndPoint="0,1">
+                                <GradientStop Color="#BAE9FF" Offset="0.1" />
+                                <GradientStop Color="#0091D3" Offset="1.0" />
+                            </LinearGradientBrush>
+                        </Button.Background>
+                    </Button>
+                </StackLayout>
+            </Frame>
+        </AbsoluteLayout>
+
+    </ContentView.Content>
+</ContentView>

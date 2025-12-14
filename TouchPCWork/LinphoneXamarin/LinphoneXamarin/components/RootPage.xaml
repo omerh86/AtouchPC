@@ -1,0 +1,70 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.RootPage"
+              xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
+              FlowDirection="{StaticResource FlowDirection}"
+               BackgroundColor="{AppThemeBinding Light=#F8FBFC, Dark=Black}"
+             NavigationPage.HasNavigationBar="false"
+             xmlns:control="clr-namespace:LinphoneXamarin.components.userControllers">
+    <ContentPage.Content>
+        <StackLayout  VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" >
+            <StackLayout.GestureRecognizers>
+                <TapGestureRecognizer
+                 Tapped="onlayoutTapped"
+                 NumberOfTapsRequired="1"/>
+            </StackLayout.GestureRecognizers>
+            <control:CallListView x:Name="_CallListView"></control:CallListView>
+            <control:TopBarComponent x:Name="topBarComponent"  Margin="5"></control:TopBarComponent>
+            <AbsoluteLayout x:Name="absLayout" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand">
+                <StackLayout x:Name="rootContainer" AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All">
+                    <StackLayout x:Name="listcontainer"  VerticalOptions="FillAndExpand"/>
+                </StackLayout>
+                <control:MyPresenceComponent x:Name="myPresenceComponent" IsVisible="False" Margin="2" AbsoluteLayout.LayoutBounds="1,0" AbsoluteLayout.LayoutFlags="PositionProportional" ></control:MyPresenceComponent>
+                <control:DialComponent x:Name="_DialComponent"  AbsoluteLayout.LayoutBounds="0,0,1,1" AbsoluteLayout.LayoutFlags="All" ></control:DialComponent>
+            </AbsoluteLayout>
+            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=Black}"  HorizontalOptions="FillAndExpand" VerticalOptions="End" Padding="2" Margin="0,0,0,3" BorderColor="{AppThemeBinding Light=#eee, Dark=Transparent}" >
+                <Grid HorizontalOptions="FillAndExpand" VerticalOptions="Fill" >
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="70" />
+                    </Grid.RowDefinitions>
+
+                    <AbsoluteLayout Grid.Row="0" Grid.Column="0" >
+                        <Label x:Name="favLbl" Text="{StaticResource favorites}" FontSize="Micro" AbsoluteLayout.LayoutBounds=".5,1" AbsoluteLayout.LayoutFlags="PositionProportional" ></Label>
+                        <ImageButton x:Name="favTab" WidthRequest="45" HeightRequest="45"  Clicked="onFavClicked" AbsoluteLayout.LayoutBounds=".5,.5" AbsoluteLayout.LayoutFlags="PositionProportional"   BackgroundColor="Transparent"/>
+                    </AbsoluteLayout>
+
+                    <AbsoluteLayout Grid.Row="0" Grid.Column="1" >
+                        <Label x:Name="recentLbl" Text="{StaticResource recent}" FontSize="Micro" AbsoluteLayout.LayoutBounds=".5,1" AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <ImageButton x:Name="recentTab" WidthRequest="45" HeightRequest="45"  Clicked="onRecentClicked" BackgroundColor="Transparent" AbsoluteLayout.LayoutBounds=".5,.5" AbsoluteLayout.LayoutFlags="PositionProportional" />
+                        <AbsoluteLayout x:Name="recentCounter1" IsVisible="false" AbsoluteLayout.LayoutBounds=".5,0" Margin="25,10,0,0" AbsoluteLayout.LayoutFlags="PositionProportional">
+                            <BoxView  WidthRequest="20" HeightRequest="20" CornerRadius="10" BackgroundColor="Red"></BoxView>
+                            <Label x:Name="recentCounter2" FontSize="Micro"  TextColor="White" AbsoluteLayout.LayoutBounds=".5,.5" AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        </AbsoluteLayout>
+                    </AbsoluteLayout>
+
+                    <AbsoluteLayout Grid.Row="0" Grid.Column="2" >
+                        <Label x:Name="chatLbl"  Text="{StaticResource messages}" FontSize="Micro" AbsoluteLayout.LayoutBounds=".5,1" AbsoluteLayout.LayoutFlags="PositionProportional" />
+                        <ImageButton x:Name="ChatTab" WidthRequest="45" HeightRequest="45" BackgroundColor="Transparent"  Clicked="onChatClicked"  AbsoluteLayout.LayoutBounds=".5,.5" AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        <AbsoluteLayout x:Name="chatCounter1" IsVisible="false"  AbsoluteLayout.LayoutBounds=".5,0" Margin="25,10,0,0" AbsoluteLayout.LayoutFlags="PositionProportional">
+                            <BoxView  WidthRequest="20" HeightRequest="20" CornerRadius="10" BackgroundColor="Red"></BoxView>
+                            <Label x:Name="chatCounter2"  FontSize="Micro" TextColor="White" AbsoluteLayout.LayoutBounds=".5,.5" AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                        </AbsoluteLayout>
+                    </AbsoluteLayout>
+
+                    <AbsoluteLayout Grid.Row="0" Grid.Column="3" >
+                        <Label x:Name="dialLbl" Text="{StaticResource dialpad}" FontSize="Micro" AbsoluteLayout.LayoutBounds=".5,1" AbsoluteLayout.LayoutFlags="PositionProportional"></Label>
+                        <ImageButton x:Name="DialPadTab" Source="dialpadtab.png" WidthRequest="45" HeightRequest="45" BackgroundColor="Transparent" Clicked="onDialClicked"  AbsoluteLayout.LayoutBounds=".5,.5" AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                    </AbsoluteLayout>
+
+                    <AbsoluteLayout Grid.Row="0" Grid.Column="4" >
+                        <Label x:Name="moreLbl" Text="{StaticResource more}" FontSize="Micro"  AbsoluteLayout.LayoutBounds=".5,1" AbsoluteLayout.LayoutFlags="PositionProportional" ></Label>
+                        <ImageButton x:Name="MoreTab" Source="moretab.png" WidthRequest="45" HeightRequest="45"  BackgroundColor="Transparent" Clicked="onMoreClicked"  AbsoluteLayout.LayoutBounds=".5,.5" AbsoluteLayout.LayoutFlags="PositionProportional"/>
+                    </AbsoluteLayout>
+
+                </Grid>
+            </Frame>
+        </StackLayout>
+
+    </ContentPage.Content>
+</ContentPage>

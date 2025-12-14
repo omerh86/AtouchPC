@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<StackLayout VerticalOptions="Fill" xmlns="http://xamarin.com/schemas/2014/forms" 
+      xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" 
+     x:Class="LinphoneXamarin.components.userControllers.MySearch"
+        xmlns:control="clr-namespace:LinphoneXamarin.components.userControllers"
+       x:Name="SearchView"
+               BackgroundColor="{AppThemeBinding Light=White, Dark=#27262c}"
+              FlowDirection="{StaticResource FlowDirection}">
+
+    <StackLayout x:Name="stack_layout" Padding="7" HorizontalOptions="FillAndExpand" VerticalOptions="FillAndExpand" Orientation="Vertical" >
+        <StackLayout x:Name="inputComponent" Orientation="Horizontal" Margin="15">
+
+            <Frame  BackgroundColor="{AppThemeBinding Light=#eee, Dark=Wheat}" HorizontalOptions="FillAndExpand" Padding="0" Margin="5,0,0,0" CornerRadius="20">
+                <StackLayout Orientation="Horizontal" >
+                    <Image Source="logofortoolbar.png" Margin="5" HeightRequest="22" WidthRequest="23" VerticalOptions="Center"></Image>
+                    <Entry  HorizontalOptions="FillAndExpand" Margin="2" FontSize="Small" TextChanged="onSearchedClicked" BackgroundColor="Transparent" Text="{Binding}" TextColor="Black" x:Name="searchInput" Placeholder="{StaticResource search}" PlaceholderColor="DarkGray" />
+                </StackLayout>
+            </Frame>
+        </StackLayout>
+
+        <CollectionView 
+                 ItemSizingStrategy="MeasureFirstItem"
+                   VerticalOptions="FillAndExpand"
+                   x:Name="searchList" 
+                   HeightRequest="{Binding Path=Height, Source={x:Reference stack_layout}}">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <control:ContactCell CallCommand="{Binding Source={x:Reference SearchView}, Path=BindingContext.CallCommand}"
+                                         ContactInfoCommand="{Binding Source={x:Reference SearchView}, Path=BindingContext.ContactinfoCommand}"
+                                         MessageCommand="{Binding Source={x:Reference SearchView}, Path=BindingContext.MessageCommand}"
+                                         SMSCommand="{Binding Source={x:Reference SearchView}, Path=BindingContext.SMSCommand}"
+                                         WhatsappCommand="{Binding Source={x:Reference SearchView}, Path=BindingContext.WhatsappCommand}"
+                                         ActionPressedCommand="{Binding Source={x:Reference SearchView}, Path=BindingContext.actionPressedCommand}"
+                                         actionType="{Binding Source={x:Reference SearchView} , Path=BindingContext.actionType}" 
+                                         contactType="{Binding type}"  isFav="{Binding isFav}"
+                                         userName="{Binding userName}"
+                                         displayName="{Binding displayName}"
+                                         primaryAlias="{Binding primaryAlias}"
+                                         presence="{Binding presenceStatus}" />
+
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </StackLayout>
+</StackLayout>

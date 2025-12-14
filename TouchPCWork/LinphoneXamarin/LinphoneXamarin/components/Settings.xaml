@@ -1,0 +1,144 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.Settings"
+             NavigationPage.HasNavigationBar="false"
+             xmlns:Helpers="clr-namespace:LinphoneXamarin.Util"
+             BackgroundColor="{AppThemeBinding Light=White, Dark=#27262c}"
+             FlowDirection="{StaticResource FlowDirection}">
+
+    <ContentPage.Content>
+        <ScrollView >
+            <StackLayout Padding="5"  Orientation="Vertical">
+                <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                    <Label Text="{StaticResource hidden_mode}" HorizontalOptions="StartAndExpand" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="Large" FontAttributes="Bold"/>
+                    <Switch x:Name="hiddenModeSwitch"  VerticalOptions="Center" HorizontalOptions="End" WidthRequest="100"  OnColor="#0091D3"  Toggled="onHiddenModeToggled"></Switch>
+                </StackLayout>
+                <BoxView BackgroundColor="#B4D0DE" Opacity=".2" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+                <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                    <Label Text="{StaticResource show_action_features}" HorizontalOptions="StartAndExpand" VerticalOptions="Center" TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="Large" FontAttributes="Bold"/>
+                    <Switch x:Name="actionFeaturesSwitch"  VerticalOptions="Center" HorizontalOptions="End" WidthRequest="100" OnColor="#0091D3"  Toggled="onActionFeaturesToggled"></Switch>
+                </StackLayout>
+                <BoxView BackgroundColor="#B4D0DE" Opacity=".2" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+
+                <!--<StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5" >
+                    <Label Text="display mode" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="StartAndExpand" VerticalOptions="Center" FontSize="Large" FontAttributes="Bold"/>
+                    <Picker x:Name="displayModePicker" VerticalOptions="Center" HorizontalOptions="End" WidthRequest="150" FontSize="Small" TextColor="{AppThemeBinding Light=Black, Dark=White}"/>
+                </StackLayout>
+                <BoxView BackgroundColor="#B4D0DE" Opacity=".2" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>-->
+
+                <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5" >
+                    <Label Text="{StaticResource language}" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="StartAndExpand" VerticalOptions="Center" FontSize="Large" FontAttributes="Bold"/>
+                    <Picker x:Name="langPicker" VerticalOptions="Center" HorizontalOptions="End" BackgroundColor="Transparent" WidthRequest="150" FontSize="Micro"/>
+                </StackLayout>
+                <BoxView BackgroundColor="#B4D0DE" Opacity=".2" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+
+                <Label  Text="{StaticResource sound}" FontAttributes="Bold"  TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="Large" Margin="5"/>
+                <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5" >
+                    <Label Text="{StaticResource selectRingtone}" HorizontalOptions="StartAndExpand" VerticalOptions="Center" FontSize="Medium"/>
+                    <Picker x:Name="ringPicker" VerticalOptions="Center" HorizontalOptions="End" WidthRequest="150" BackgroundColor="Transparent" FontSize="Micro" SelectedIndexChanged="onRingPickerSelected" />
+                </StackLayout>
+                <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5" >
+                    <Label Text="{StaticResource incomingCallSound}"  VerticalOptions="Center" FontSize="Medium"/>
+                    <CheckBox x:Name="isRingEnabled" Margin="5,0,0,0" Color="#0091D3" VerticalOptions="Center" CheckedChanged="OnRingEnabledChanged" ></CheckBox>
+                </StackLayout>
+                <BoxView BackgroundColor="#B4D0DE" Opacity=".2" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+
+                <StackLayout x:Name="vmLayout" IsVisible="False">
+                    <Label  Text="{StaticResource vm}"  FontAttributes="Bold"  TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="Large" Margin="5"/>
+
+                    <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource password}" VerticalOptions="Center" FontSize="Medium"></Label>
+                        <Entry Margin="1"  x:Name="vmPassword" VerticalOptions="Center" HorizontalOptions="FillAndExpand" IsPassword="True" Keyboard="Numeric" TextChanged="Handle_PasswordChanged" />
+                        <Label VerticalOptions="Center" Text="&#xf06e;" Padding="7">
+                            <Label.FontFamily>
+                                <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                            </Label.FontFamily>
+                            <Label.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="Handle_TappedViewPassword"/>
+                            </Label.GestureRecognizers>
+                        </Label>
+                    </StackLayout>
+                    <BoxView BackgroundColor="#B4D0DE" Opacity=".2" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+                </StackLayout>
+
+                <Label Text="{StaticResource sipParams}"  FontAttributes="Bold"  TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="Large" Margin="5"/>
+                <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5" >
+                    <Label Text="{StaticResource adaptiveRateControl}" HorizontalOptions="StartAndExpand" VerticalOptions="Center" FontSize="Medium"/>
+                    <Switch x:Name="AdaptiveRateSwitch"  VerticalOptions="Center" HorizontalOptions="End" WidthRequest="100"  OnColor="#0091D3"  Toggled="onAdaptiveRateToggled"></Switch>
+                </StackLayout>
+                <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5" >
+                    <Label Text="{StaticResource micGainLevel}" HorizontalOptions="StartAndExpand" VerticalOptions="Center" FontSize="Medium"/>
+                    <Button Text="&#xf068;" TextColor="#0091D3" FontSize="Large" BackgroundColor="Transparent" Clicked="onGainMicDown">
+                        <Button.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                        </Button.FontFamily>
+                    </Button>
+                    <Label  x:Name="micGainLbl" FontSize="Large" VerticalOptions="Center" HorizontalOptions="End" ></Label>
+                    <Button Text="&#xf067;" TextColor="#0091D3" FontSize="Large" BackgroundColor="Transparent" Clicked="onGainMicUp">
+                        <Button.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                        </Button.FontFamily>
+                    </Button>
+                </StackLayout>
+
+                <BoxView BackgroundColor="#B4D0DE" Opacity=".2" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+
+                <StackLayout x:Name="uwpSettings" IsVisible="False">
+                    <Label  Text="{StaticResource windowsspecial}" FontAttributes="Bold"  TextColor="{AppThemeBinding Light=Black, Dark=White}" FontSize="Large" Margin="5"/>
+
+                    <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource microphonedevice}" HorizontalOptions="StartAndExpand" FontSize="Medium"></Label>
+                        <Picker x:Name="micDevicePicker" FontSize="Micro" VerticalOptions="Center" BackgroundColor="Transparent" HorizontalOptions="End" WidthRequest="150" SelectedIndexChanged="onMicSelected" ItemDisplayBinding="{Binding Converter={Helpers:AudioDeviceNameConverter}}" />
+                    </StackLayout>
+                    <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource ringdevice}" HorizontalOptions="StartAndExpand" FontSize="Medium"></Label>
+                        <Picker x:Name="ringDevicePicker" BackgroundColor="Transparent" FontSize="Micro"  VerticalOptions="Center" HorizontalOptions="End" WidthRequest="150" SelectedIndexChanged="onRingDeviceSelected" ItemDisplayBinding="{Binding Converter={Helpers:AudioDeviceNameConverter}}"/>
+                    </StackLayout>
+                    <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource inacalldevice}" HorizontalOptions="StartAndExpand" FontSize="Medium"></Label>
+                        <Picker x:Name="inACallDevicePicker" FontSize="Micro" VerticalOptions="Center" BackgroundColor="Transparent" HorizontalOptions="End" WidthRequest="150" SelectedIndexChanged="OnInACallDeviceSelected" ItemDisplayBinding="{Binding Converter={Helpers:AudioDeviceNameConverter}}"/>
+                    </StackLayout>
+                    <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource caputurevideodevice}" HorizontalOptions="StartAndExpand" FontSize="Medium"></Label>
+                        <Picker x:Name="videoDevicePicker" FontSize="Micro" VerticalOptions="Center"  BackgroundColor="Transparent" HorizontalOptions="End" WidthRequest="150" SelectedIndexChanged="OnVideoDeviceSelected" ItemDisplayBinding="{Binding Converter={Helpers:VideoDeviceNameConverter}}"/>
+                    </StackLayout>
+
+                    <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource answerkey}" HorizontalOptions="StartAndExpand" FontSize="Medium"></Label>
+                        <Picker x:Name="answerPicker" FontSize="Micro" VerticalOptions="Center" BackgroundColor="Transparent" WidthRequest="150" SelectedIndexChanged="OnAnswerKeySelected" ItemDisplayBinding="{Binding Converter={Helpers:HotKeyConverter}}" />
+                    </StackLayout>
+                    <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource endkey}" HorizontalOptions="StartAndExpand" FontSize="Medium"></Label>
+                        <Picker x:Name="endPicker" FontSize="Micro" VerticalOptions="Center" BackgroundColor="Transparent" WidthRequest="150" SelectedIndexChanged="OnEndKeySelected" ItemDisplayBinding="{Binding Converter={Helpers:HotKeyConverter}}" />
+                    </StackLayout>
+                    <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource callkey}" HorizontalOptions="StartAndExpand" FontSize="Medium"></Label>
+                        <Picker x:Name="callPicker" FontSize="Micro" VerticalOptions="Center" BackgroundColor="Transparent" WidthRequest="150" SelectedIndexChanged="OnCallKeySelected" ItemDisplayBinding="{Binding Converter={Helpers:HotKeyConverter}}"/>
+                    </StackLayout>
+
+                    <StackLayout  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource logEnabled}" HorizontalOptions="StartAndExpand" FontSize="Medium"></Label>
+                        <Switch  x:Name="logSwitch" VerticalOptions="Center" HorizontalOptions="End" WidthRequest="100" OnColor="#0091D3" Toggled="onLogToggled"></Switch>
+                    </StackLayout>
+
+                    <StackLayout IsVisible="false"  Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource outlookCall}" HorizontalOptions="StartAndExpand" FontSize="Medium"></Label>
+                        <Switch  x:Name="tapiSwitch" VerticalOptions="Center" HorizontalOptions="End" WidthRequest="100"  Toggled="onTapiToggled"></Switch>
+                    </StackLayout>
+                    <BoxView BackgroundColor="#B4D0DE" Opacity=".2" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+
+                    <StackLayout x:Name="conrolModeLayout" Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                        <Label Text="{StaticResource CTRL_SETTING_LABEL}" VerticalTextAlignment="Center" HorizontalOptions="StartAndExpand" FontSize="Medium"></Label>
+                        <Picker x:Name="conrolModeDevices" FontSize="Micro" VerticalOptions="Center" WidthRequest="250" SelectedIndexChanged="onConrolModeDeviceSelected" />
+                    </StackLayout>
+
+                </StackLayout>
+                <StackLayout x:Name="moreInfoContainer">
+                    <Label x:Name="loginAddressLbl" FontSize="Small"  Margin="5"/>
+                    <Label x:Name="endpointAddressLbl" FontSize="Small"  Margin="5"/>
+                </StackLayout>
+            </StackLayout>
+        </ScrollView>
+    </ContentPage.Content>
+</ContentPage>

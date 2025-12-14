@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage  xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.contactDetail"
+             Title="Contact Info"
+              x:Name="Detailview"
+               xmlns:Helpers="clr-namespace:LinphoneXamarin.Util"
+              xmlns:render="clr-namespace:LinphoneXamarin.components.userControllers"
+              xmlns:controls="clr-namespace:ImageCircle.Forms.Plugin.Abstractions;assembly=ImageCircle.Forms.Plugin"
+              FlowDirection="{StaticResource FlowDirection}">
+    <StackLayout x:Name="info_layout">
+        <Frame CornerRadius="25" Margin="0,-20,0,0" Padding="0" HasShadow="False">
+            <Frame.Background>
+                <LinearGradientBrush  EndPoint="0,1">
+                    <GradientStop Color="#BAE9FF" Offset=".01" />
+                    <GradientStop Color="#0091D3" Offset="1.0" />
+                </LinearGradientBrush>
+            </Frame.Background>
+            <StackLayout Orientation="Vertical" Padding="15" Margin="0,20,0,0" HorizontalOptions="FillAndExpand" >
+
+                <controls:CircleImage Source="{Binding image}"  HeightRequest="70" WidthRequest="70" />
+                <Label  ClassId="{StaticResource favorites}"  x:Name="favBtn"  Margin="0,-15,0,5"   Text="&#xf005;" HorizontalOptions="Center"  FontSize="Large">
+                    <Label.FontFamily>
+                        <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"/>
+                    </Label.FontFamily>
+                </Label>
+                <render:SelectableLabel Margin="2" Text="{x:Binding displayName, Converter={Helpers:groupNameConverter}}" HorizontalOptions="Center" VerticalOptions="Center" FontSize="Medium" TextColor="White"></render:SelectableLabel>
+
+                <StackLayout Orientation="Horizontal" Padding="5">
+                    <Button Margin="5" Clicked="onEmailpressed" ClassId="{StaticResource mail}"  x:Name="emailBtn"   Text="&#xf0e0;" HorizontalOptions="Center" BackgroundColor="#6FC1E7" WidthRequest="40" HeightRequest="40" CornerRadius="20" TextColor="White" FontSize="Medium">
+                        <Button.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-regular-400.ttf#Font Awesome 5 Free" Android="fa-regular-400.ttf#Font Awesome 5 Free Regular" iOS="Font Awesome 5 Free"  />
+                        </Button.FontFamily>
+                    </Button>
+                    <Button Margin="5" Clicked="onMessageClicked" ClassId="{StaticResource chat}"  x:Name="messageBtn"  Text="&#xf075;" HorizontalOptions="Center" BackgroundColor="#6FC1E7" WidthRequest="40" HeightRequest="40" CornerRadius="20" TextColor="White" FontSize="Medium">
+                        <Button.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                        </Button.FontFamily>
+                    </Button>
+                    <Button Margin="5" Clicked="onCallClicked"  Text="&#xf095;"  HorizontalOptions="Center" BackgroundColor="#6FC1E7" WidthRequest="40" HeightRequest="40" CornerRadius="20" TextColor="White" FontSize="Medium">
+                        <Button.FontFamily>
+                            <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                        </Button.FontFamily>
+                    </Button>
+                </StackLayout>
+            </StackLayout>
+        </Frame>
+        <StackLayout x:Name="callLogListContainer" IsVisible="False" Margin="5">
+            <Label x:Name="callLogListTitle" HorizontalOptions="Start" TextColor="{AppThemeBinding Light=#102347, Dark=White}" FontSize="Medium" Margin="5" FontAttributes="Bold"/>
+            <ListView x:Name="callLogList"  SeparatorVisibility="None" SelectionMode="None" VerticalOptions="Fill" >
+                <ListView.ItemTemplate>
+                    <DataTemplate >
+                        <ViewCell>
+                            <StackLayout  Orientation="Horizontal"  Padding="5">
+                                <Label VerticalOptions="Center" FontSize="Small" TextColor="#9EA6B4" Text="{x:Binding formattedTime}"  />
+                                <Label Rotation="-45" VerticalOptions="Center" FontSize="Small"  TextColor="{Binding callDirection, Converter={Helpers:CallDirectionColorConverter}}"  Text="{x:Binding callDirection, Converter={Helpers:CallDirectionConverter}}">
+                                    <Label.FontFamily>
+                                        <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="Font Awesome 5 Free"  />
+                                    </Label.FontFamily>
+                                </Label>
+                                <Label VerticalOptions="Center" FontSize="Small" TextColor="#9EA6B4"  Text="{x:Binding callDirection}"/>
+                                <Label VerticalOptions="Center" FontSize="Small" TextColor="#9EA6B4"  Text="{x:Binding duration}"/>
+
+                                <Button  VerticalOptions="Center" HorizontalOptions="EndAndExpand" FontSize="Small" IsVisible="{x:Binding isRecorded}" Command="{Binding Source={x:Reference Detailview}, Path=BindingContext.RecordClickedCommand}" CommandParameter="{Binding callId}"  Text="&#xf144;" TextColor="Green" BackgroundColor="Transparent">
+                                    <Button.FontFamily>
+                                        <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="Font Awesome 5 Free"  />
+                                    </Button.FontFamily>
+                                </Button>
+                            </StackLayout>
+                        </ViewCell>
+                    </DataTemplate>
+                </ListView.ItemTemplate>
+            </ListView>
+            <BoxView BackgroundColor="#B4D0DE" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+        </StackLayout>
+
+        <ListView  x:Name="allAliases" HasUnevenRows="True" SelectionMode="None" SeparatorVisibility="None"  VerticalOptions="Fill" HorizontalOptions="FillAndExpand"  Margin="5" >
+            <ListView.ItemTemplate>
+                <DataTemplate>
+                    <ViewCell >
+                        <StackLayout Padding="5" Orientation="Vertical" HorizontalOptions="FillAndExpand">
+                            <StackLayout  Orientation="Horizontal" VerticalOptions="Center"  HorizontalOptions="FillAndExpand">
+                                <StackLayout  HorizontalOptions="StartAndExpand">
+                                    <render:SelectableLabel Text="{Binding type, Converter={Helpers:AliasTypeConverter}}"  VerticalOptions="Center"  TextColor="#9EA6B4" HorizontalOptions="Start" WidthRequest="100"  FontSize="Medium"/>
+                                    <render:SelectableLabel  Text="{Binding number}" VerticalOptions="Center"  HorizontalOptions="FillAndExpand" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#102347, Dark=White}"  FontSize="Small"></render:SelectableLabel>
+                                </StackLayout>
+
+                                <ImageButton HeightRequest="15" WidthRequest="15" IsVisible="{Binding isSMS}" ClassId="{StaticResource sms}"  Command="{Binding Source={x:Reference Detailview}, Path=BindingContext.SMSClickedCommand}" CommandParameter="{Binding number}" Source="sms_icon.png"  VerticalOptions="Center" BackgroundColor="Transparent" />
+                                <ImageButton HeightRequest="15" WidthRequest="15" IsVisible="{Binding isWhatsapp}" Margin="5,0,5,0" ClassId="{StaticResource whatsapp}"  Command="{Binding Source={x:Reference Detailview}, Path=BindingContext.WhatsappClickedCommand}" CommandParameter="{Binding number}" Source="whatsapp_icon.png"  VerticalOptions="Center" BackgroundColor="Transparent" />
+
+
+                                <Button IsVisible="{Binding isVideo}" Command="{Binding Source={x:Reference Detailview}, Path=BindingContext.VideoCallClickedCommand}" CommandParameter="{Binding number}" Text="&#xf03d;" ClassId="{StaticResource video}" VerticalOptions="Center" BackgroundColor="Transparent"  TextColor="#B4D0DE" FontSize="Small">
+                                    <Button.FontFamily>
+                                        <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                                    </Button.FontFamily>
+                                </Button>
+                                <Button  Command="{Binding Source={x:Reference Detailview}, Path=BindingContext.CallClickedCommand}"  CommandParameter="{Binding number}"  ClassId="{StaticResource audiocall}" Text="&#xf095;"  BackgroundColor="Transparent" VerticalOptions="Center" TextColor="#B4D0DE"  FontSize="Small">
+                                    <Button.FontFamily>
+                                        <OnPlatform x:TypeArguments="x:String"  WinPhone="Assets/fa-solid-900.ttf#Font Awesome 5 Free Solid" Android="fa-solid-900.ttf#Font Awesome 5 Free Regular" iOS="FontAwesome5FreeSolid"  />
+                                    </Button.FontFamily>
+                                </Button>
+                            </StackLayout>
+                        </StackLayout>
+                    </ViewCell>
+                </DataTemplate>
+            </ListView.ItemTemplate>
+        </ListView>
+        <ScrollView>
+
+            <StackLayout Margin="5">
+                <BoxView BackgroundColor="#B4D0DE" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+                <StackLayout IsVisible="{Binding email , Converter={Helpers:FieldVisibility}}"  Padding="5">
+                    <render:SelectableLabel Text="{StaticResource mail}"  FontSize="Medium"  TextColor="#9EA6B4" WidthRequest="100"></render:SelectableLabel>
+                    <StackLayout Orientation="Horizontal">
+                        <render:SelectableLabel Text="{Binding email}" VerticalOptions="Center" HorizontalOptions="StartAndExpand" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#102347, Dark=White}" FontSize="Small"></render:SelectableLabel>
+                        <Button Margin="5" Clicked="onEmailpressed" ClassId="{StaticResource mail}" Text="&#xf0e0;" BackgroundColor="Transparent" TextColor="#B4D0DE" FontSize="Medium">
+                            <Button.FontFamily>
+                                <OnPlatform x:TypeArguments="x:String" WinPhone="Assets/fa-regular-400.ttf#Font Awesome 5 Free" Android="fa-regular-400.ttf#Font Awesome 5 Free Regular" iOS="Font Awesome 5 Free"  />
+                            </Button.FontFamily>
+                        </Button>
+                    </StackLayout>
+                    <BoxView BackgroundColor="#B4D0DE" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+                </StackLayout>
+                <StackLayout IsVisible="{Binding company , Converter={Helpers:FieldVisibility}}"  Padding="5">
+                    <render:SelectableLabel Text="{StaticResource company}"   TextColor="#9EA6B4" FontSize="Medium" ></render:SelectableLabel>
+                    <render:SelectableLabel Text="{Binding company}" VerticalOptions="Center" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#102347, Dark=White}" FontSize="Small" ></render:SelectableLabel>
+                    <BoxView BackgroundColor="#B4D0DE" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+                </StackLayout>
+                <StackLayout IsVisible="{Binding department , Converter={Helpers:FieldVisibility}}" Padding="5">
+                    <render:SelectableLabel Text="{StaticResource department}" FontSize="Medium"   TextColor="#9EA6B4" ></render:SelectableLabel>
+                    <render:SelectableLabel Text="{Binding department}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#102347, Dark=White}"  FontSize="Small"></render:SelectableLabel>
+                    <BoxView BackgroundColor="#B4D0DE" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+                </StackLayout>
+                <StackLayout IsVisible="{Binding description , Converter={Helpers:FieldVisibility}}"  Padding="5">
+                    <render:SelectableLabel Text="{StaticResource notes}" FontSize="Medium"  TextColor="#9EA6B4"></render:SelectableLabel>
+                    <render:SelectableLabel Text="{Binding description}" FontAttributes="Bold" TextColor="{AppThemeBinding Light=#102347, Dark=White}"  FontSize="Small" ></render:SelectableLabel>
+                    <BoxView BackgroundColor="#B4D0DE" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+                </StackLayout>
+                <StackLayout IsVisible="{Binding homeAddress, Converter={Helpers:FieldVisibility}}" Padding="5">
+                    <render:SelectableLabel Text="{StaticResource address}" FontSize="Medium"  TextColor="#9EA6B4"></render:SelectableLabel>
+                    <render:SelectableLabel Text="{Binding homeAddress}"   FontAttributes="Bold" TextColor="{AppThemeBinding Light=#102347, Dark=White}"  FontSize="Small" ></render:SelectableLabel>
+                    <BoxView BackgroundColor="#B4D0DE" HeightRequest="1"  HorizontalOptions="FillAndExpand"></BoxView>
+                </StackLayout>
+                <StackLayout IsVisible="{Binding phonebook, Converter={Helpers:FieldVisibility}}"  Padding="5">
+                    <render:SelectableLabel Text="{StaticResource phonebook}" FontSize="Medium"  TextColor="#9EA6B4"></render:SelectableLabel>
+                    <render:SelectableLabel Text="{Binding phonebook}"   FontAttributes="Bold" TextColor="{AppThemeBinding Light=#102347, Dark=White}"  FontSize="Small" ></render:SelectableLabel>
+                </StackLayout>
+            </StackLayout>
+
+        </ScrollView>
+    </StackLayout>
+</ContentPage>

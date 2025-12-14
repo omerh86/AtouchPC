@@ -1,0 +1,19 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<xct:Popup xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+            xmlns:xct="http://xamarin.com/schemas/2020/toolkit"
+             x:Class="LinphoneXamarin.components.userControllers.PickerModal"
+            >
+    <StackLayout Padding="20" BackgroundColor="{AppThemeBinding Light=White, Dark=Black}"  VerticalOptions="Center">
+        <Label Text="Select Template" FontSize="Medium" HorizontalOptions="Center" />
+
+        <CollectionView x:Name="OptionsCollectionView"  SelectionMode="Single">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Label Text="{Binding description}" TextColor="{AppThemeBinding Light=Black, Dark=White}" Padding="10" FontSize="Medium" />
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </StackLayout>
+
+</xct:Popup>

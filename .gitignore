@@ -1,0 +1,143 @@
+############################
+# OS junk
+############################
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+############################
+# IDE / Editor
+############################
+# Visual Studio
+.vs/
+*.vscode/
+*.user
+*.userosscache
+*.suo
+*.sln.docstates
+
+# VS Code
+.vscode/
+
+# Rider / IntelliJ
+.idea/
+*.sln.iml
+
+# Other editors
+*.swp
+*.swo
+
+############################
+# .NET / Build output
+############################
+# Build results
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+[Tt]est[Rr]esults/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+[Dd]ebug*/
+[Rr]elease*/
+[Rr]eleases/
+ipch/
+*.opendb
+*.VC.db
+
+# NuGet
+*.nupkg
+# Local NuGet packages folder (if you ever use it)
+packages/
+# NuGet v3 cache
+*.nuget.props
+*.nuget.targets
+
+# Publish output
+**/publish/
+**/app.publish/
+
+############################
+# MAUI / Mobile specific
+############################
+# Android
+*.apk
+*.aab
+*.apks
+
+# Android keystores (better keep them OUTSIDE the repo folder completely)
+*.keystore
+*.jks
+
+# iOS / Mac Catalyst
+# (Most output is under bin/obj already, but these are extra safety)
+*.ipa
+*.app
+*.xcuserstate
+*.xcworkspacedata
+*.xcuserdata/
+*.xccheckout
+
+############################
+# Windows / UWP / MSIX
+############################
+# App packages
+AppPackages/
+*.appx
+*.appxbundle
+*.msix
+*.msixbundle
+*.appxupload
+*.msixupload
+
+############################
+# Logs / temp
+############################
+*.log
+*.tlog
+*.tmp
+*.temp
+*.pid
+*.svclog
+
+############################
+# User secrets / local config
+############################
+# MAUI / .NET config you usually DON'T want in git
+*.local.json
+appsettings.Development.json
+appsettings.Local.json
+
+# General dotenv-style
+.env
+.env.*
+!.env.example
+
+############################
+# Tools / Analyzers
+############################
+# StyleCop / ReSharper / etc. user-specific files
+*.DotSettings.user
+_ReSharper.*/
+*.[Rr]e[Ss]harper
+*.code-workspace
+
+############################
+# Others (optional – add as needed)
+############################
+# Crash / diagnostic dumps
+*.dmp
+*.mdmp
+
+# Coverage reports
+coverage/
+*.coverage
+*.coveragexml

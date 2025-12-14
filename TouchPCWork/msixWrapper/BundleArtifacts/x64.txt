@@ -1,0 +1,6 @@
+MainPackage=C:\ATouchPCMaster\TouchPCWork\msixWrapper\bin\x64\Release\msixWrapper_8.0.31.0_x64.msix
+SymbolPackage=C:\ATouchPCMaster\TouchPCWork\msixWrapper\obj\x64\Release\Symbols\msixWrapper_8.0.31.0_x64.appxsym
+ResourcePack=C:\ATouchPCMaster\TouchPCWork\msixWrapper\bin\x64\Release\msixWrapper_8.0.31.0_scale-100.msix
+ResourcePack=C:\ATouchPCMaster\TouchPCWork\msixWrapper\bin\x64\Release\msixWrapper_8.0.31.0_scale-125.msix
+ResourcePack=C:\ATouchPCMaster\TouchPCWork\msixWrapper\bin\x64\Release\msixWrapper_8.0.31.0_scale-150.msix
+ResourcePack=C:\ATouchPCMaster\TouchPCWork\msixWrapper\bin\x64\Release\msixWrapper_8.0.31.0_scale-400.msix

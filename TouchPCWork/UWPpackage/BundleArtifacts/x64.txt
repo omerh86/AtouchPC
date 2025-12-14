@@ -1,0 +1,6 @@
+MainPackage=C:\ATouchPCMaster\TouchPCWork\UWPpackage\bin\x64\Release\uwppackage_8.0.35.0_x64.msix
+SymbolPackage=C:\ATouchPCMaster\TouchPCWork\UWPpackage\obj\x64\Release\Symbols\uwppackage_8.0.35.0_x64.appxsym
+ResourcePack=C:\ATouchPCMaster\TouchPCWork\UWPpackage\bin\x64\Release\uwppackage_8.0.35.0_scale-100.msix
+ResourcePack=C:\ATouchPCMaster\TouchPCWork\UWPpackage\bin\x64\Release\uwppackage_8.0.35.0_scale-125.msix
+ResourcePack=C:\ATouchPCMaster\TouchPCWork\UWPpackage\bin\x64\Release\uwppackage_8.0.35.0_scale-150.msix
+ResourcePack=C:\ATouchPCMaster\TouchPCWork\UWPpackage\bin\x64\Release\uwppackage_8.0.35.0_scale-400.msix

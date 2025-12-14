@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<ContentView xmlns="http://xamarin.com/schemas/2014/forms" 
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LinphoneXamarin.components.userControllers.RecentComponent"
+              x:Name="root"
+             xmlns:control="clr-namespace:LinphoneXamarin.components.userControllers">
+    <ContentView.Content>
+
+        <Frame BackgroundColor="{AppThemeBinding Light=White, Dark=#27262c}" Padding="7"  VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand" CornerRadius="10" BorderColor="{AppThemeBinding Light=#eee, Dark=Transparent}">
+            <StackLayout  VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
+                <StackLayout Orientation="Horizontal" HorizontalOptions="FillAndExpand" Margin="5">
+                    <Label Text="{StaticResource recent}" HorizontalOptions="StartAndExpand" FontSize="Title" TextColor="{AppThemeBinding Light=#102347, Dark=White}" Margin="5" FontAttributes="Bold"></Label>
+
+                    <Frame  BackgroundColor="#eee" HorizontalOptions="Center" Margin="0" Padding="0"  CornerRadius="20">
+                        <StackLayout x:Name="missedCallContainer" Orientation="Horizontal" HorizontalOptions="Center">
+                            <Button x:Name="switchOn" TextColor="White" Text="{StaticResource recent}" WidthRequest="70"  CornerRadius="20" FontSize="Medium" >
+                                <Button.Background>
+                                    <LinearGradientBrush  EndPoint="0,1">
+                                        <GradientStop Color="#BAE9FF" Offset="0.1" />
+                                        <GradientStop Color="#0091D3" Offset="1.0" />
+                                    </LinearGradientBrush>
+                                </Button.Background>
+                            </Button>
+                            <Button x:Name="switchOff" Text="{StaticResource missed}" TextColor="Black" WidthRequest="70"  FontSize="Small" Clicked="onRecentSwitch" BackgroundColor="Transparent"></Button>
+                        </StackLayout>
+                    </Frame>
+                </StackLayout>
+                <AbsoluteLayout  VerticalOptions="FillAndExpand" HorizontalOptions="FillAndExpand">
+
+                    <CollectionView AbsoluteLayout.LayoutFlags="All" AbsoluteLayout.LayoutBounds="0,0,1,1"
+                                ItemSizingStrategy="MeasureFirstItem"
+                      x:Name="callsLog">
+
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate>
+                                <control:CallLogCell 
+                                    ContactInfoCommand="{x:Binding Source={x:Reference root} , Path=BindingContext.ContactinfoCommand}"
+                                     id="{x:Binding id}"
+                                    image="{x:Binding image}"
+                                    contactType="{x:Binding contact.type}" 
+                                    isFav="{x:Binding contact.isFav}"
+                                    userName="{x:Binding contact.userName}"
+                                    displayName="{x:Binding displayName}"
+                                    alias="{x:Binding alias}"  
+                                    presence="{x:Binding contact.presenceStatus}"
+                                    isRecorded="{x:Binding isRecorded}"
+                                    hasFav="{x:Binding hasFav}"/>
+
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
+                    <Label x:Name="loadingLbl" IsVisible="False" BackgroundColor="White" FontSize="Medium" HorizontalOptions="CenterAndExpand" FontAttributes="Bold" TextColor="Gray" AbsoluteLayout.LayoutBounds=".5,.9"  AbsoluteLayout.LayoutFlags="PositionProportional"></Label>
+                    <StackLayout x:Name="noRecentContainer" IsVisible="False" Margin="10" AbsoluteLayout.LayoutFlags="PositionProportional" AbsoluteLayout.LayoutBounds=".5,0"  >
+                        <Image Source="addrecent.png" HeightRequest="150" WidthRequest="150" Margin="10"/>
+                        <Label Text="No Recent Calls" TextColor="{AppThemeBinding Light=Black, Dark=White}" HorizontalOptions="Center" FontSize="Title" Margin="10"/>
+                    </StackLayout>
+                </AbsoluteLayout>
+            </StackLayout>
+        </Frame>
+
+    </ContentView.Content>
+</ContentView>
